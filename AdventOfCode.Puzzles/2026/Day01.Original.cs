@@ -10,7 +10,16 @@ public class Day01Original : IPuzzle
 
 	private static string Part1(PuzzleInput input)
 	{
-		return "";
+		var counts = new Dictionary<int, int>();
+		foreach (var line in input.Lines)
+		{
+			var id = int.Parse(line);
+			counts.TryAdd(id, 0);
+			counts[id]++;
+		}
+
+		var product = counts.OrderByDescending(kv => kv.Value).Take(3).Aggregate(1, (x, y) => x * y.Key);
+		return product.ToString();
 	}
 
 	private static string Part2(PuzzleInput input)
