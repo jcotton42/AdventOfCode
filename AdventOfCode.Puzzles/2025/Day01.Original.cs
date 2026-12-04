@@ -8,7 +8,7 @@ public class Day01Original : IPuzzle
 		return (Part1(input), Part2(input));
 	}
 
-	static string Part1(PuzzleInput input)
+	private static string Part1(PuzzleInput input)
 	{
 		var position = 50;
 		var count = 0;
@@ -33,7 +33,7 @@ public class Day01Original : IPuzzle
 		return count.ToString();
 	}
 
-	static string Part2(PuzzleInput input)
+	private static string Part2(PuzzleInput input)
 	{
 		return "";
 	}
