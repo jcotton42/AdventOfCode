@@ -5,11 +5,6 @@ public class Day01Original : IPuzzle
 {
 	public (string, string) Solve(PuzzleInput input)
 	{
-		return (Part1(input), Part2(input));
-	}
-
-	private static string Part1(PuzzleInput input)
-	{
 		var counts = new Dictionary<int, int>();
 		foreach (var line in input.Lines)
 		{
@@ -18,12 +13,8 @@ public class Day01Original : IPuzzle
 			counts[id]++;
 		}
 
-		var product = counts.OrderByDescending(kv => kv.Value).Take(3).Aggregate(1, (x, y) => x * y.Key);
-		return product.ToString();
-	}
-
-	private static string Part2(PuzzleInput input)
-	{
-		return "";
+		var productMost = counts.OrderByDescending(kv => kv.Value).Take(3).Aggregate(1, (x, y) => x * y.Key);
+		var productLeast = counts.OrderBy(kv => kv.Value).Take(3).Aggregate(1, (x, y) => x * y.Key);
+		return (productMost.ToString(), productLeast.ToString());
 	}
 }
